@@ -1,4 +1,4 @@
-import { Component, signal, OnInit, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ClientesService } from './features/clientes/clientes.service';
 
@@ -10,22 +10,4 @@ import { ClientesService } from './features/clientes/clientes.service';
   styleUrl: './app.css'
 })
 
-export class App implements OnInit {
-  private clientesService = inject(ClientesService);
-
-  // Se ejecuta al cargar la página
-  ngOnInit() {
-    this.probarConexion();
-  }
-
-  probarConexion() {
-    this.clientesService.getClientes().subscribe({
-      next: (datos) => {
-        console.log('Datos del backend:', datos);
-      },
-      error: (error) => {
-        console.error('Hubo un error de conexión:', error);
-      }
-    });
-  }
-}
+export class App{}

@@ -1,5 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Cliente } from './cliente';
+
 
 @Injectable({
   providedIn: 'root',
@@ -8,23 +11,23 @@ export class ClientesService {
   private http = inject(HttpClient);
   private baseUrl = 'http://localhost:3050/clientes';
 
-  getClientes() {
-    return this.http.get(`${this.baseUrl}`);
+  public getClientes(): Observable<Cliente[]> {
+    return this.http.get<Cliente[]>(`${this.baseUrl}`);
   }
 
-  getClienteById(id: number) {
-    return this.http.get(`${this.baseUrl}/${id}`);
+  public getClienteById(id: number): Observable<Cliente> {
+    return this.http.get<Cliente>(`${this.baseUrl}/${id}`);
   }
 
-  createCliente(cliente: any) {
-    return this.http.post(`${this.baseUrl}`, cliente);
+  public createCliente(cliente: Cliente): Observable<any> {
+    return this.http.post<Cliente>(`${this.baseUrl}`, cliente);
   }
 
-  updateCliente(id: number, cliente: any) {
-    return this.http.put(`${this.baseUrl}/${id}`, cliente);
+  public updateCliente(id: number, cliente: Cliente): Observable<any> {
+    return this.http.put<Cliente>(`${this.baseUrl}/${id}`, cliente);
   }
 
-  deleteCliente(id: number) {
+  public deleteCliente(id: number): Observable<any> {
     return this.http.delete(`${this.baseUrl}/${id}`);
   }
 }
