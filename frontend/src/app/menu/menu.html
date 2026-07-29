@@ -17,8 +17,8 @@
             </ul>
             <!-- Creamos el form con los botones de iniciar sesion y cerrar sesion  -->
             <form class="d-flex ms-auto">
-                <button class="btn btn-outline-success btn-iniciar me-2" type="button" routerLink="/login">Iniciar sesion</button>
-                <button class="btn btn-outline-danger btn-cerrar" type="button">Cerrar sesion</button>
+                <button class="btn btn-outline-success btn-iniciar me-2" type="button" *ngIf="!isLogged" routerLink="/login">Iniciar sesion</button>
+                <button class="btn btn-outline-danger btn-cerrar" type="button" *ngIf="isLogged" (click)="cerrarSesion()">Cerrar sesion</button>
             </form>
         </div>
     </div>

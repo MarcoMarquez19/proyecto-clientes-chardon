@@ -5,6 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { Menu } from '../../../menu/menu';
 import { LoginUsuarioDto } from '../login-usuario';
 import { AuthService } from '../auth.service';
+import { TokenService } from '../token.service';
 
 @Component({
   selector: 'app-login',
@@ -19,6 +20,7 @@ export class Login implements OnInit {
   constructor(
     private authService: AuthService,
     private router: Router,
+    private tokenService: TokenService,
     private fb: FormBuilder
   ) {
     this.loginForm = this.fb.group({
@@ -27,7 +29,7 @@ export class Login implements OnInit {
     });
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void { }
 
   onLogin(): void {
     if (this.loginForm.invalid) {
@@ -40,11 +42,15 @@ export class Login implements OnInit {
 
     this.authService.login(usuario).subscribe({
       next: (response) => {
-        console.log('Login correcto', response);
-        this.router.navigate(['/listar']);
+        if (!response.token) {
+          alert(`Error al iniciar sesión: ${response.response.message}`);
+        } else {
+          this.tokenService.setToken(response.token);
+          this.router.navigate(['/']);
+        }
       },
       error: (err) => {
-        console.error('Error al iniciar sesión', err);
+        alert(`Error al iniciar sesión: ${err.error.message}`);
       },
     });
   }

@@ -1,0 +1,15 @@
+.home-banner {
+  background: linear-gradient(135deg, #eef4ff 0%, #f8f9ff 100%);
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+}
+
+.banner-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f7faff 100%);
+  border: 1px solid #dfe9ff;
+}
+
+.banner-card h1 {
+  color: #1d4ed8;
+}
