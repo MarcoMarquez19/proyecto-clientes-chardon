@@ -3,7 +3,7 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
     {
         path: '', 
-        loadComponent: () => import('./app').then(m => m.App)
+        loadComponent: () => import('./home/home').then(m => m.Home)
     },
     {
         path: 'listar', 
@@ -20,6 +20,18 @@ export const routes: Routes = [
     {
         path: 'detalle/:id', 
         loadComponent: () => import('./features/clientes/components/detalle-cliente').then(m => m.DetalleCliente)
+    },
+    {
+        path: 'login', 
+        loadComponent: () => import('./features/auth/components/login').then(m => m.Login)
+    },
+    {
+        path: 'registrar', 
+        loadComponent: () => import('./features/auth/components/register').then(m => m.Register)
+    },
+    {
+        path: 'menu',
+        loadComponent: () => import('./menu/menu').then(m => m.Menu)
     },
     {
         path: '**', 
