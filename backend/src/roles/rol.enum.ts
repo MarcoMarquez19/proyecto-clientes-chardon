@@ -1,4 +1,4 @@
-export class RolNombre{
-    ADMIN = 'admin';
-    USER = 'user';
+export enum RolNombre{
+    ADMIN = 'admin',
+    USER = 'user'
 }
