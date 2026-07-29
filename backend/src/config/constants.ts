@@ -7,3 +7,5 @@ export const DB_PASSWORD = 'DB_PASSWORD';
 export const DB_NAME = 'DB_NAME';
 
 export const FRONTEND_URL = 'FRONTEND_URL';
+
+export const JWT_SECRET = 'JWT_SECRET';
