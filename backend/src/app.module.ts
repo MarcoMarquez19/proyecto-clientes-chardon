@@ -6,6 +6,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { DB_HOST, DB_NAME, DB_PASSWORD, DB_PORT, DB_USER } from './config/constants';
 import { ConfigService } from '@nestjs/config';
 import { ClientesModule } from './clientes/clientes.module';
+import { UsuariosModule } from './usuarios/usuarios.module';
+import { RolesModule } from './roles/roles.module';
 
 @Module({
   imports: [
@@ -21,7 +23,7 @@ import { ClientesModule } from './clientes/clientes.module';
         password: configService.get<string>(DB_PASSWORD),
         database: configService.get<string>(DB_NAME),
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
-        synchronize: false,
+        synchronize: true,
         options: {
           encrypt: true,
           trustServerCertificate: true,
@@ -29,6 +31,8 @@ import { ClientesModule } from './clientes/clientes.module';
       }),
     }),
     ClientesModule,
+    UsuariosModule,
+    RolesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
