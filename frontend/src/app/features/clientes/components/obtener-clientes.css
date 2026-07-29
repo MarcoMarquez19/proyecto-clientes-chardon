@@ -1,0 +1,15 @@
+.card {
+  border: 1px solid #e9ecef;
+}
+
+.table th {
+  font-size: 0.9rem;
+}
+
+.btn-group .btn {
+  min-width: 70px;
+}
+
+.page-link {
+  cursor: pointer;
+}
