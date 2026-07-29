@@ -1,0 +1,55 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Cédula</label>
+    <input class="form-control" formControlName="cedula" />
+    <div class="form-text text-danger" *ngIf="getError('cedula')">{{ getError('cedula') }}</div>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Nombres</label>
+    <input class="form-control" formControlName="nombres" />
+    <div class="form-text text-danger" *ngIf="getError('nombres')">{{ getError('nombres') }}</div>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Apellidos</label>
+    <input class="form-control" formControlName="apellidos" />
+    <div class="form-text text-danger" *ngIf="getError('apellidos')">{{ getError('apellidos') }}</div>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Email</label>
+    <input class="form-control" formControlName="email" type="email" />
+    <div class="form-text text-danger" *ngIf="getError('email')">{{ getError('email') }}</div>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Teléfono</label>
+    <input class="form-control" formControlName="telefono" />
+    <div class="form-text text-danger" *ngIf="getError('telefono')">{{ getError('telefono') }}</div>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Dirección</label>
+    <input class="form-control" formControlName="direccion" />
+    <div class="form-text text-danger" *ngIf="getError('direccion')">{{ getError('direccion') }}</div>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Fecha de nacimiento</label>
+    <input class="form-control" formControlName="fecha_nacimiento" type="date" />
+  </div>
+
+  <div class="col-md-6 d-flex align-items-center">
+    <div class="form-check mt-4">
+      <input class="form-check-input" type="checkbox" formControlName="activo" />
+      <label class="form-check-label">Activo</label>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">
+      {{ modo === 'editar' ? 'Actualizar cliente' : 'Crear cliente' }}
+    </button>
+  </div>
+</form>

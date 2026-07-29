@@ -1,1 +1,14 @@
-<p>editar-cliente works!</p>
+<div class="container py-4">
+  <h3 class="mb-4">Editar cliente</h3>
+
+  <div *ngIf="cargando" class="text-center py-4">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2 mb-0">Cargando cliente...</p>
+  </div>
+
+  <div class="card shadow-sm" *ngIf="cliente && !cargando">
+    <div class="card-body">
+      <app-formulario-cliente [cliente]="cliente" [modo]="'editar'" (submitCliente)="guardar($event)"></app-formulario-cliente>
+    </div>
+  </div>
+</div>

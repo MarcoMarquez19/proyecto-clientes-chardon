@@ -6,8 +6,10 @@ export class Cliente {
   email: string;
   telefono?: string;
   direccion?: string;
-  fecha_nacimiento?: Date;
+  fecha_nacimiento?: Date | string;
   activo?: boolean;
+  fecha_creacion?: Date | string;
+  fecha_modificacion?: Date | string;
 
   constructor(
     cedula: string = '',
@@ -16,9 +18,11 @@ export class Cliente {
     email: string = '',
     telefono?: string,
     direccion?: string,
-    fecha_nacimiento?: Date,
+    fecha_nacimiento?: Date | string,
     activo?: boolean,
-    id?: number
+    id?: number,
+    fecha_creacion?: Date | string,
+    fecha_modificacion?: Date | string
   ) {
     this.id = id;
     this.cedula = cedula;
@@ -29,5 +33,7 @@ export class Cliente {
     this.direccion = direccion;
     this.fecha_nacimiento = fecha_nacimiento;
     this.activo = activo;
+    this.fecha_creacion = fecha_creacion;
+    this.fecha_modificacion = fecha_modificacion;
   }
 }

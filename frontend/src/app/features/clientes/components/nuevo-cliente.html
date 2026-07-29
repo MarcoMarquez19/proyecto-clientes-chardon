@@ -1,1 +1,8 @@
-<p>nuevo-cliente works!</p>
+<div class="container py-4">
+  <h3 class="mb-4">Crear cliente</h3>
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <app-formulario-cliente [modo]="'crear'" (submitCliente)="guardar($event)"></app-formulario-cliente>
+    </div>
+  </div>
+</div>

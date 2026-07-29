@@ -1,0 +1,11 @@
+.card-header {
+  border-bottom: 0;
+}
+
+.form-control {
+  min-height: 48px;
+}
+
+.badge {
+  padding: 0.45em 0.7em;
+}

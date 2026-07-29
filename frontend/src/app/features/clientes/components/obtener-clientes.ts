@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { Cliente } from '../cliente';
 import { ClientesService } from '../clientes.service';
 import { RouterLink } from '@angular/router';
@@ -12,6 +12,7 @@ import { RouterLink } from '@angular/router';
   styleUrl: './obtener-clientes.css',
 })
 export class ObtenerClientes implements OnInit {
+  private cdr = inject(ChangeDetectorRef);
   private clientesService = inject(ClientesService);
   public clientes: Cliente[] = [];
   public clienteSeleccionado: Cliente | null = null;
@@ -41,6 +42,7 @@ export class ObtenerClientes implements OnInit {
         this.clientes = datos;
         this.paginaActual = 1;
         this.clienteSeleccionado = null;
+        this.cdr.detectChanges();
       },
       error: (error) => {
         console.error('Error al tratar de cargar:', error);
@@ -59,7 +61,6 @@ export class ObtenerClientes implements OnInit {
       this.clientesService.deleteCliente(id).subscribe({
         next: () => {
           this.cargarClientes();
-          window.location.reload();
         },
         error: (error) => {
           console.error('Error al eliminar el cliente:', error);
