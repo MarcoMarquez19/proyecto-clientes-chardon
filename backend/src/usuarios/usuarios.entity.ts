@@ -1,5 +1,6 @@
-import { PrimaryGeneratedColumn, Column, Entity, ManyToMany, JoinTable } from "typeorm";
+import { PrimaryGeneratedColumn, Column, Entity, ManyToMany, JoinTable, BeforeInsert, BeforeUpdate } from "typeorm";
 import { RolesEntity } from "../roles/roles.entity";
+import * as bcrypt from 'bcrypt';
 
 @Entity('usuarios')
 export class UsuariosEntity{
@@ -22,4 +23,10 @@ export class UsuariosEntity{
         inverseJoinColumn: { name: 'rol_id', referencedColumnName: 'id' }
     })
     roles_correspondientes: RolesEntity[];
+
+    @BeforeInsert()
+    @BeforeUpdate()
+    async hashPassword() {
+        this.contraseña = await bcrypt.hash(this.contraseña, 10);
+    }
 }
