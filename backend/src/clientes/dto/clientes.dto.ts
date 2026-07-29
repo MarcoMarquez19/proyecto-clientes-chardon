@@ -1,4 +1,4 @@
-import { Transform } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
 	IsBoolean,
 	IsDate,
@@ -60,6 +60,7 @@ export class ClientesDto {
 	direccion?: string;
 
 	@IsOptional()
+    @Type(() => Date)
 	@IsDate({ message: 'La fecha de nacimiento debe ser una fecha válida.' })
 	fecha_nacimiento?: Date;
 

@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import {ClientesEntity} from './clientes.entity';
 import { ClientesRepository } from './clientes.repository';
+import { ClientesDto } from './dto/clientes.dto';
 
 
 @Injectable()
@@ -27,13 +28,13 @@ export class ClientesService {
         return cliente;
     }
 
-    async createCliente(cliente: ClientesEntity): Promise<any> {
+    async createCliente(cliente: ClientesDto): Promise<any> {
         const newCliente = this.ClientesRepository.create(cliente);
         await this.ClientesRepository.save(newCliente);
         return {message: 'Cliente creado exitosamente.', cliente: newCliente};
     }
 
-    async updateCliente(id: number, cliente: ClientesEntity): Promise<any> {
+    async updateCliente(id: number, cliente: ClientesDto): Promise<any> {
         const existingCliente = await this.ClientesRepository.findOne({where: {id}});
         if (!existingCliente) {
             throw new NotFoundException({message: 'No se encontró el cliente.'});
@@ -45,7 +46,7 @@ export class ClientesService {
         cliente.telefono? existingCliente.telefono = cliente.telefono: existingCliente.telefono = existingCliente.telefono;
         cliente.direccion? existingCliente.direccion = cliente.direccion: existingCliente.direccion = existingCliente.direccion;
         cliente.fecha_nacimiento? existingCliente.fecha_nacimiento = cliente.fecha_nacimiento: existingCliente.fecha_nacimiento = existingCliente.fecha_nacimiento;
-        existingCliente.activo = cliente.activo;
+        existingCliente.activo = cliente.activo !== undefined ? cliente.activo : existingCliente.activo;
         // No permitimos que el usuario pueda cambiar la fecha de modificación por el mismo, la establecemos automáticamente a la fecha actual
         existingCliente.fecha_modificacion = new Date();
         await this.ClientesRepository.save(existingCliente);
@@ -64,5 +65,5 @@ export class ClientesService {
         return {message: 'Cliente eliminado exitosamente.'};
     }
 
-    
+
 }

@@ -1,11 +1,17 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ConfigService } from '@nestjs/config';
-import { SERVER_PORT } from './config/constants';
+import { SERVER_PORT, FRONTEND_URL } from './config/constants';
 import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.enableCors({
+    // Permitir al frontend conectarse
+    origin: [FRONTEND_URL], 
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    credentials: true, 
+  });
   app.useGlobalPipes(
     new ValidationPipe({
       transform: true,
