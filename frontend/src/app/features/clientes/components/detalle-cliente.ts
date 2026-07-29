@@ -3,11 +3,12 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Cliente } from '../cliente';
 import { ClientesService } from '../clientes.service';
+import { Menu } from '../../../menu/menu';
 
 @Component({
   selector: 'app-detalle-cliente',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, Menu],
   templateUrl: './detalle-cliente.html',
   styleUrl: './detalle-cliente.css',
 })

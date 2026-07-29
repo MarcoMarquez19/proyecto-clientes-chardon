@@ -3,11 +3,12 @@ import { Router } from '@angular/router';
 import { Cliente } from '../cliente';
 import { ClientesService } from '../clientes.service';
 import { FormularioCliente } from './formulario-cliente';
+import { Menu } from '../../../menu/menu';
 
 @Component({
   selector: 'app-nuevo-cliente',
   standalone: true,
-  imports: [FormularioCliente],
+  imports: [FormularioCliente, Menu],
   templateUrl: './nuevo-cliente.html',
   styleUrl: './nuevo-cliente.css',
 })

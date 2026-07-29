@@ -4,11 +4,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Cliente } from '../cliente';
 import { ClientesService } from '../clientes.service';
 import { FormularioCliente } from './formulario-cliente';
+import { Menu } from '../../../menu/menu';
 
 @Component({
   selector: 'app-editar-cliente',
   standalone: true,
-  imports: [CommonModule, FormularioCliente],
+  imports: [CommonModule, Menu, FormularioCliente],
   templateUrl: './editar-cliente.html',
   styleUrl: './editar-cliente.css',
 })

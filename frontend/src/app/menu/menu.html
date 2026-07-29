@@ -7,7 +7,7 @@
         </button>
 
         <div class="collapse navbar-collapse" id="menuNavbar">
-            <ul class="navbar-nav ms-auto">
+            <ul class="navbar-nav me-auto">
                 <li class="nav-item">
                     <a class="nav-link" routerLink="/listar" routerLinkActive="active">Listar clientes</a>
                 </li>
@@ -15,6 +15,11 @@
                     <a class="nav-link" routerLink="/nuevo" routerLinkActive="active">Nuevo cliente</a>
                 </li>
             </ul>
+            <!-- Creamos el form con los botones de iniciar sesion y cerrar sesion  -->
+            <form class="d-flex ms-auto">
+                <button class="btn btn-outline-success btn-iniciar me-2" type="button" routerLink="/login">Iniciar sesion</button>
+                <button class="btn btn-outline-danger btn-cerrar" type="button">Cerrar sesion</button>
+            </form>
         </div>
     </div>
 </nav>

@@ -3,11 +3,12 @@ import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { Cliente } from '../cliente';
 import { ClientesService } from '../clientes.service';
 import { RouterLink } from '@angular/router';
+import { Menu } from '../../../menu/menu';
 
 @Component({
   selector: 'app-obtener-clientes',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, Menu],
   templateUrl: './obtener-clientes.html',
   styleUrl: './obtener-clientes.css',
 })
