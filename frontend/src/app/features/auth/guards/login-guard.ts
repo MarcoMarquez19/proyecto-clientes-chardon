@@ -7,7 +7,7 @@ export const loginGuard: CanActivateFn = () => {
   const router = inject(Router);
 
   if (tokenService.isLoggedIn()) {
-    return router.createUrlTree(['/']);
+    return router.createUrlTree(['/home']);
   }
 
   return true;

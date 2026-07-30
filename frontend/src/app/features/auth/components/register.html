@@ -13,22 +13,38 @@
 
                         <h2 class="text-center mb-4">Registrarse</h2>
 
-                        <form>
+                        <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
                             <div class="mb-3">
                                 <label class="form-label">Nombres</label>
-                                <input name='nombres' id="nombres" type="text" class="form-control" placeholder="Ingrese sus nombres" />
+                                <input formControlName="nombres" id="nombres" type="text" class="form-control" placeholder="Ingrese sus nombres" />
+                                <div *ngIf="registerForm.get('nombres')?.touched && registerForm.get('nombres')?.invalid" class="text-danger small mt-1">
+                                    <div *ngIf="registerForm.get('nombres')?.hasError('required')">Los nombres son obligatorios.</div>
+                                    <div *ngIf="registerForm.get('nombres')?.hasError('minlength')">Debe tener al menos 3 caracteres.</div>
+                                </div>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Nombre de usuario</label>
-                                <input name='nombre_usuario' id="nombre_usuario" type="text" class="form-control" placeholder="Ingrese su usuario" />
+                                <input formControlName="nombre_usuario" id="nombre_usuario" type="text" class="form-control" placeholder="Ingrese su usuario" />
+                                <div *ngIf="registerForm.get('nombre_usuario')?.touched && registerForm.get('nombre_usuario')?.invalid" class="text-danger small mt-1">
+                                    <div *ngIf="registerForm.get('nombre_usuario')?.hasError('required')">El nombre de usuario es obligatorio.</div>
+                                    <div *ngIf="registerForm.get('nombre_usuario')?.hasError('minlength')">Debe tener al menos 3 caracteres.</div>
+                                </div>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Correo electrónico</label>
-                                <input name='correo' id="correo" type="email" class="form-control" placeholder="Ingrese su correo" />
+                                <input formControlName="correo" id="correo" type="email" class="form-control" placeholder="Ingrese su correo" />
+                                <div *ngIf="registerForm.get('correo')?.touched && registerForm.get('correo')?.invalid" class="text-danger small mt-1">
+                                    <div *ngIf="registerForm.get('correo')?.hasError('required')">El correo es obligatorio.</div>
+                                    <div *ngIf="registerForm.get('correo')?.hasError('email')">Debe ingresar un correo válido.</div>
+                                </div>
                             </div>
                             <div class="mb-4">
                                 <label class="form-label">Contraseña</label>
-                                <input name="contraseña" id="contraseña" type="password" class="form-control" placeholder="Ingrese su contraseña" />
+                                <input formControlName="contraseña" id="contraseña" type="password" class="form-control" placeholder="Ingrese su contraseña" />
+                                <div *ngIf="registerForm.get('contraseña')?.touched && registerForm.get('contraseña')?.invalid" class="text-danger small mt-1">
+                                    <div *ngIf="registerForm.get('contraseña')?.hasError('required')">La contraseña es obligatoria.</div>
+                                    <div *ngIf="registerForm.get('contraseña')?.hasError('minlength')">Debe tener al menos 6 caracteres.</div>
+                                </div>
                             </div>
 
                             <button type="submit" class="btn btn-primary w-100">Registrar</button>

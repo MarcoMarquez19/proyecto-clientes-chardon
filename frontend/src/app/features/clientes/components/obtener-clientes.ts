@@ -64,7 +64,7 @@ export class ObtenerClientes implements OnInit {
           this.cargarClientes();
         },
         error: (error) => {
-          console.error('Error al eliminar el cliente:', error);
+          alert(`Error al eliminar cliente: ${error.error.message}`);
         },
       });
     }

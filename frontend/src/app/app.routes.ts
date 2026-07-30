@@ -3,7 +3,12 @@ import { loginGuard } from './features/auth/guards/login-guard';
 
 export const routes: Routes = [
     {
-        path: '', 
+        path: '',
+        loadComponent: () => import('./features/auth/components/login').then(m => m.Login),
+        canActivate: [loginGuard]
+    },
+    {
+        path: 'home',
         loadComponent: () => import('./home/home').then(m => m.Home)
     },
     {
@@ -29,7 +34,8 @@ export const routes: Routes = [
     },
     {
         path: 'registrar', 
-        loadComponent: () => import('./features/auth/components/register').then(m => m.Register)
+        loadComponent: () => import('./features/auth/components/register').then(m => m.Register),
+        canActivate: [loginGuard]
     },
     {
         path: 'menu',

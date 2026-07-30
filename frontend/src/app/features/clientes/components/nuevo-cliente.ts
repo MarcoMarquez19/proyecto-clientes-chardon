@@ -17,9 +17,13 @@ export class NuevoCliente {
   private router = inject(Router);
 
   guardar(cliente: Cliente) {
+    // Agregar una confdirmacion de alert para que acepte guardar el cliente
+    if (!confirm('¿Está seguro de que desea guardar este cliente?')) {
+      return;
+    }
     this.clientesService.createCliente(cliente).subscribe({
       next: () => this.router.navigate(['/listar']),
-      error: (error) => console.log('Error al crear cliente:', error),
+      error: (error) => alert(`Error al crear cliente: ${error.error.message}`),
     });
   }
 }

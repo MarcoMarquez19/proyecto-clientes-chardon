@@ -39,10 +39,12 @@ export class EditarCliente implements OnInit {
 
   guardar(cliente: Cliente) {
     if (!this.cliente?.id) return;
-    console.log('Guardando cliente editado:', cliente);
+    if (!confirm('¿Está seguro de que desea actualizar este cliente?')) {
+      return;
+    }
     this.clientesService.updateCliente(this.cliente.id, cliente).subscribe({
       next: () => this.router.navigate(['/listar']),
-      error: (error) => console.error('Error al actualizar cliente:', error),
+      error: (error) => alert(`Error al actualizar cliente: ${error.error.message}`),
     });
   }
 }

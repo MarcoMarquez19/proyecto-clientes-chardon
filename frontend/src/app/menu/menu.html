@@ -9,10 +9,10 @@
         <div class="collapse navbar-collapse" id="menuNavbar">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link" routerLink="/listar" routerLinkActive="active">Listar clientes</a>
+                    <a class="nav-link" *ngIf="isLogged" routerLink="/listar" routerLinkActive="active">Listar clientes</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" routerLink="/nuevo" routerLinkActive="active">Nuevo cliente</a>
+                    <a class="nav-link" *ngIf="isLogged" routerLink="/nuevo" routerLinkActive="active">Nuevo cliente</a>
                 </li>
             </ul>
             <!-- Creamos el form con los botones de iniciar sesion y cerrar sesion  -->
