@@ -54,14 +54,22 @@ export class TokenService {
   }
 
   setToken(token: string) {
-    localStorage.setItem('token', token);
+    if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
+      window.localStorage.setItem('token', token);
+    }
   }
 
   getToken(): string | null {
-    return localStorage.getItem('token');
+    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') {
+      return null;
+    }
+
+    return window.localStorage.getItem('token');
   }
 
   logout() {
-    localStorage.removeItem('token');
+    if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
+      window.localStorage.removeItem('token');
+    }
   }
 }
